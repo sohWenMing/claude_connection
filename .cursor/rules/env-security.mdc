@@ -1,0 +1,29 @@
+---
+description: Prevent the agent from reading .env files containing credentials
+alwaysApply: true
+---
+
+# .env File Security
+
+## Absolute prohibitions
+
+- NEVER use the Read tool on any `.env` file
+- NEVER use Shell commands (cat, head, tail, type, more, less, grep, rg, etc.) to view `.env` file contents
+- NEVER hardcode API keys, tokens, or secrets in any file
+- NEVER echo, print, or log credential values in Shell commands or code output
+
+## Allowed actions
+
+- Read and edit `.env.example` (the template with placeholder values)
+- Write code that loads `.env` at runtime (e.g., `DotNetEnv.Env.Load()`, `Environment.GetEnvironmentVariable()`)
+- Reference environment variable names (e.g., `CLAUDE_API_KEY`) without their values
+- Create or update `.gitignore` to exclude `.env`
+
+## If you need to verify a key is set
+
+Write and run a script that checks the variable exists without revealing it:
+
+```csharp
+var key = Environment.GetEnvironmentVariable("CLAUDE_API_KEY");
+Console.WriteLine(string.IsNullOrEmpty(key) ? "NOT SET" : "SET (length: " + key.Length + ")");
+```
